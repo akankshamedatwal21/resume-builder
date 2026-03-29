@@ -1,65 +1,82 @@
-import Image from "next/image";
+import Link from 'next/link'
 
-export default function Home() {
+const FEATURES = [
+  { title: '5 Professional Templates', desc: 'Classic, Modern, Minimal, Executive, Creative — pick the look that fits you.' },
+  { title: 'Real-time Preview', desc: 'See changes as you type. What you see is what you get.' },
+  { title: 'PDF & DOCX Export', desc: 'Download your resume in any format, ready to send.' },
+  { title: 'Shareable Link', desc: 'Share a live hosted version of your resume with one click.' },
+  { title: 'Import Existing Resume', desc: 'Upload a PDF or DOCX and we\'ll parse it into editable fields.' },
+  { title: 'LinkedIn Import', desc: 'Export your LinkedIn profile as PDF and import it directly.' },
+]
+
+export default function LandingPage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="min-h-screen bg-white">
+      {/* Nav */}
+      <header className="border-b border-gray-100">
+        <div className="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+          <span className="font-bold text-blue-600 text-lg">ResumeBuilder</span>
+          <div className="flex items-center gap-4">
+            <Link href="/login" className="text-sm text-gray-600 hover:text-gray-900">Sign in</Link>
+            <Link href="/signup" className="text-sm bg-blue-600 text-white rounded-lg px-4 py-2 hover:bg-blue-700 transition-colors">
+              Get started
+            </Link>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+      </header>
+
+      {/* Hero */}
+      <section className="max-w-5xl mx-auto px-6 py-20 text-center">
+        <h1 className="text-5xl font-bold text-gray-900 tracking-tight leading-tight">
+          Build a resume that<br />
+          <span className="text-blue-600">gets you hired</span>
+        </h1>
+        <p className="mt-4 text-lg text-gray-500 max-w-xl mx-auto">
+          Create, customize, and share professional resumes in minutes.
+          Multiple templates, real-time preview, PDF & DOCX export.
+        </p>
+        <div className="mt-8 flex items-center justify-center gap-4 flex-wrap">
+          <Link
+            href="/signup"
+            className="bg-blue-600 text-white rounded-xl px-6 py-3 font-medium hover:bg-blue-700 transition-colors"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            Create your resume — free
+          </Link>
+          <Link
+            href="/login"
+            className="border border-gray-200 text-gray-700 rounded-xl px-6 py-3 font-medium hover:bg-gray-50 transition-colors"
           >
-            Documentation
-          </a>
+            Sign in
+          </Link>
         </div>
-      </main>
+      </section>
+
+      {/* Features */}
+      <section className="max-w-5xl mx-auto px-6 py-16 border-t border-gray-100">
+        <h2 className="text-2xl font-bold text-gray-900 text-center mb-10">Everything you need</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {FEATURES.map(f => (
+            <div key={f.title} className="p-5 border border-gray-100 rounded-xl hover:border-blue-200 transition-colors">
+              <h3 className="font-semibold text-gray-900 mb-1">{f.title}</h3>
+              <p className="text-sm text-gray-500">{f.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="bg-blue-600 mt-10 py-16 text-center text-white">
+        <h2 className="text-3xl font-bold mb-3">Ready to build your resume?</h2>
+        <p className="text-blue-100 mb-6">Free to use. No credit card required.</p>
+        <Link href="/signup" className="bg-white text-blue-600 font-medium rounded-xl px-6 py-3 hover:bg-blue-50 transition-colors">
+          Get started for free
+        </Link>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t border-gray-100 py-6 text-center text-xs text-gray-400">
+        ResumeBuilder — built with Next.js & Supabase
+      </footer>
     </div>
-  );
+  )
 }
